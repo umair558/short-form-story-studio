@@ -7,12 +7,7 @@ import { Button } from "./ui/button";
 import { ThemeToggle } from "./theme-toggle";
 import { useAccount } from "./auth-provider";
 
-const NAV = [
-  { to: "/tools", label: "Tools" },
-  { to: "/features", label: "Features" },
-  { to: "/how-it-works", label: "How It Works" },
-  { to: "/about", label: "About" },
-] as const;
+const NAV = [{ to: "/tools", label: "Tools" }] as const;
 
 function ProfileMenu() {
   const { user } = useAccount();

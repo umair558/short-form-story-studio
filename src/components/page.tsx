@@ -4,6 +4,32 @@ import { ShieldCheck, ArrowLeft } from "lucide-react";
 import { AdSlot } from "./ad-slot";
 import { Button } from "./ui/button";
 
+export function BackButton({
+  className,
+  fallbackTo = "/tools",
+}: {
+  className?: string;
+  fallbackTo?: "/" | "/tools";
+}) {
+  const router = useRouter();
+  const navigate = useNavigate();
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      title="Back"
+      aria-label="Back to previous page"
+      className={className}
+      onClick={() => {
+        if (router.history.canGoBack()) router.history.back();
+        else void navigate({ to: fallbackTo });
+      }}
+    >
+      <ArrowLeft />
+    </Button>
+  );
+}
+
 export function PageHeader({
   eyebrow,
   title,
@@ -39,27 +65,13 @@ export function ToolPage({
   guide: ReactNode;
   faq?: { q: string; a: string }[];
 }) {
-  const router = useRouter();
-  const navigate = useNavigate();
   return (
     <main>
       <nav
         aria-label="Breadcrumb"
         className="mx-auto max-w-3xl px-4 pt-6 text-sm text-muted-foreground sm:px-6"
       >
-        <Button
-          variant="ghost"
-          size="icon"
-          title="Back"
-          aria-label="Back to previous page"
-          className="mr-3"
-          onClick={() => {
-            if (router.history.canGoBack()) router.history.back();
-            else void navigate({ to: "/tools" });
-          }}
-        >
-          <ArrowLeft />
-        </Button>
+        <BackButton className="mr-3" />
         <Link to="/" className="hover:text-foreground">
           Home
         </Link>{" "}

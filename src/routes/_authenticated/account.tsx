@@ -5,6 +5,7 @@ import { LogOut, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/components/auth-provider";
 import { Button } from "@/components/ui/button";
+import { BackButton } from "@/components/page";
 import { utcDay } from "@/lib/account-rules";
 import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/_authenticated/account")({
@@ -58,6 +59,7 @@ function Account() {
   }
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
+      <BackButton className="-ml-2 mb-4" fallbackTo="/" />
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-3xl font-extrabold">Your account</h1>
         <Button variant="outline" onClick={logout}>
